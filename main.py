@@ -1,5 +1,12 @@
+m = int(input())
+listM = list(map(int, input().split()))
+n = int(input())
+listN = list(map(int, input().split()))
+joinM = set(listM).difference(set(listN))
+joinN = set(listN).difference(set(listM))
 
+result = list(joinN.union(joinM))
+result.sort()
 
-def split_and_join(line):
-    s = line.split(" ")
-    return "-".join(s)
+for i in result:
+    print(i)

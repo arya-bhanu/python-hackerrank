@@ -14,22 +14,33 @@ import sys
 #
 
 
-def funchere(ar):
+def sockMerchant(n, ar):
     # Write your code here
-    sum = 0
-    for val in ar:
-        sum += val
-    return sum
+    setsSocks = {}
+    totalPair = 0
+
+    for sock in ar:
+        if sock not in setsSocks:
+            setsSocks[sock] = 1
+            continue
+        val = setsSocks[sock]
+        val += 1
+        setsSocks[sock] = val
+
+    for val in setsSocks.values():
+        totalPair += val // 2
+
+    return totalPair
 
 
 if __name__ == "__main__":
     fptr = open("output.txt", "w")
 
-    ar_count = int(input().strip())
+    n = int(input().strip())
 
     ar = list(map(int, input().rstrip().split()))
 
-    result = funchere(ar)
+    result = sockMerchant(n, ar)
 
     fptr.write(str(result) + "\n")
 

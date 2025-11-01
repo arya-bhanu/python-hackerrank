@@ -7,30 +7,35 @@ import re
 import sys
 
 #
-# Complete the 'aVeryBigSum' function below.
+# Complete the 'getTotalX' function below.
 #
-# The function is expected to return a LONG_INTEGER.
-# The function accepts LONG_INTEGER_ARRAY ar as parameter.
+# The function is expected to return an INTEGER.
+# The function accepts following parameters:
+#  1. INTEGER_ARRAY a
+#  2. INTEGER_ARRAY b
 #
 
 
-def funchere(ar):
+def getTotalX(a, b):
     # Write your code here
-    sum = 0
-    for val in ar:
-        sum += val
-    return sum
+    return
 
 
 if __name__ == "__main__":
     fptr = open("output.txt", "w")
 
-    ar_count = int(input().strip())
+    first_multiple_input = input().rstrip().split()
 
-    ar = list(map(int, input().rstrip().split()))
+    n = int(first_multiple_input[0])
 
-    result = funchere(ar)
+    m = int(first_multiple_input[1])
 
-    fptr.write(str(result) + "\n")
+    arr = list(map(int, input().rstrip().split()))
+
+    brr = list(map(int, input().rstrip().split()))
+
+    total = getTotalX(arr, brr)
+
+    fptr.write(str(total) + "\n")
 
     fptr.close()

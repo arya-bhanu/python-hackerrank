@@ -7,29 +7,31 @@ import re
 import sys
 
 #
-# Complete the 'aVeryBigSum' function below.
+# Complete the 'viralAdvertising' function below.
 #
-# The function is expected to return a LONG_INTEGER.
-# The function accepts LONG_INTEGER_ARRAY ar as parameter.
+# The function is expected to return an INTEGER.
+# The function accepts INTEGER n as parameter.
 #
 
 
-def funchere(ar):
+def viralAdvertising(n):
+    shared = 5
+    liked = 0
+    cum = 0
+    for i in range(n):
+        total_like_day = shared // 2
+        shared = total_like_day * 3
+        cum += total_like_day
+    return cum
     # Write your code here
-    sum = 0
-    for val in ar:
-        sum += val
-    return sum
 
 
 if __name__ == "__main__":
     fptr = open("output.txt", "w")
 
-    ar_count = int(input().strip())
+    n = int(input().strip())
 
-    ar = list(map(int, input().rstrip().split()))
-
-    result = funchere(ar)
+    result = viralAdvertising(n)
 
     fptr.write(str(result) + "\n")
 

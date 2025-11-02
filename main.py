@@ -14,22 +14,31 @@ import sys
 #
 
 
-def funchere(ar):
+def jumpingOnClouds(c: list[int]):
+    maxJump = 0
+    i = 0
+    while i < len(c):
+        jump = i + 2
+        if jump < len(c) and c[jump] == 0:
+            maxJump += 1
+            i += 2
+            continue
+        jump -= 1
+        if jump < len(c):
+            maxJump += 1
+        i += 1
+    return maxJump
     # Write your code here
-    sum = 0
-    for val in ar:
-        sum += val
-    return sum
 
 
 if __name__ == "__main__":
     fptr = open("output.txt", "w")
 
-    ar_count = int(input().strip())
+    n = int(input().strip())
 
-    ar = list(map(int, input().rstrip().split()))
+    c = list(map(int, input().rstrip().split()))
 
-    result = funchere(ar)
+    result = jumpingOnClouds(c)
 
     fptr.write(str(result) + "\n")
 

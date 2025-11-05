@@ -7,29 +7,41 @@ import re
 import sys
 
 #
-# Complete the 'aVeryBigSum' function below.
+# Complete the 'repeatedString' function below.
 #
 # The function is expected to return a LONG_INTEGER.
-# The function accepts LONG_INTEGER_ARRAY ar as parameter.
+# The function accepts following parameters:
+#  1. STRING s
+#  2. LONG_INTEGER n
 #
 
 
-def funchere(ar):
+def repeatedString(s: str, n: int):
+    count = 0
+    countAPerWords = 0
+    for charS in s:
+        if charS == "a":
+            countAPerWords += 1
+
     # Write your code here
-    sum = 0
-    for val in ar:
-        sum += val
-    return sum
+    floored = n // len(s)
+    remainder = n % len(s)
+    count += floored * countAPerWords
+    sRemainder = s[:remainder]
+    for charS in sRemainder:
+        if charS == "a":
+            count += 1
+    return count
 
 
 if __name__ == "__main__":
     fptr = open("output.txt", "w")
 
-    ar_count = int(input().strip())
+    s = input()
 
-    ar = list(map(int, input().rstrip().split()))
+    n = int(input().strip())
 
-    result = funchere(ar)
+    result = repeatedString(s, n)
 
     fptr.write(str(result) + "\n")
 

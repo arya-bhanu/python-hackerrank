@@ -7,29 +7,36 @@ import re
 import sys
 
 #
-# Complete the 'aVeryBigSum' function below.
+# Complete the 'minimumDistances' function below.
 #
-# The function is expected to return a LONG_INTEGER.
-# The function accepts LONG_INTEGER_ARRAY ar as parameter.
+# The function is expected to return an INTEGER.
+# The function accepts INTEGER_ARRAY a as parameter.
 #
 
 
-def funchere(ar):
+def minimumDistances(a: list[int]):
     # Write your code here
-    sum = 0
-    for val in ar:
-        sum += val
-    return sum
+    dist = []
+    dicts = {}
+    for index, num in enumerate(a):
+        if num not in dicts:
+            dicts[num] = index
+            continue
+        dist.append(abs(dicts[num] - index))
+    min_dist = -1
+    if len(dist) > 0:
+        min_dist = min(dist)
+    return min_dist
 
 
 if __name__ == "__main__":
     fptr = open("output.txt", "w")
 
-    ar_count = int(input().strip())
+    n = int(input().strip())
 
-    ar = list(map(int, input().rstrip().split()))
+    a = list(map(int, input().rstrip().split()))
 
-    result = funchere(ar)
+    result = minimumDistances(a)
 
     fptr.write(str(result) + "\n")
 
